@@ -17,10 +17,19 @@ const products = [
   { name: "Support téléphone moto DN-15", brand: "DINEX", detail: "Support universel pour moto", category: "Auto & Moto", image: 8, tag: "MOTO" },
   { name: "Support voiture DN-32", brand: "DINEX", detail: "Fixation ventouse · Rotation 360°", category: "Auto & Moto", image: 9, tag: "AUTO" },
 ];
-const wa = "https://wa.me/212694600357?text=Salam%20ELECTRO%20LYOUSSER%2C%20bghit%20n3ref%20disponibilit%C3%A9%20dyal%20les%20produits.";\nconst heroSlides = [\n  { kicker: "AUDIO & SOUND", title: "Vivez le son.", accent: "Sans limites.", desc: "Casques, écouteurs et enceintes pour profiter de chaque moment.", image: 0, tag: "AUDIO" },\n  { kicker: "CHARGE & POWER", title: "Toujours chargé.", accent: "Toujours prêt.", desc: "Chargeurs rapides, câbles et accessoires essentiels pour vos appareils.", image: 4, tag: "POWER" },\n  { kicker: "SMART ACCESSORIES", title: "Le détail qui", accent: "change tout.", desc: "Montres connectées et accessoires malins pour votre quotidien.", image: 6, tag: "SMART" },\n  { kicker: "PHOTO & CONNECTIVITÉ", title: "Créez. Connectez.", accent: "Explorez.", desc: "Découvrez les accessoires photo, vidéo et connectivité.", image: 7, tag: "TECH" },\n];
+const wa = "https://wa.me/212694600357?text=Salam%20ELECTRO%20LYOUSSER%2C%20bghit%20n3ref%20disponibilit%C3%A9%20dyal%20les%20produits.";
+const heroSlides = [
+  { kicker: "AUDIO & SOUND", title: "Vivez le son.", accent: "Sans limites.", desc: "Casques, écouteurs et enceintes pour profiter de chaque moment.", image: 0, tag: "AUDIO" },
+  { kicker: "CHARGE & POWER", title: "Toujours chargé.", accent: "Toujours prêt.", desc: "Chargeurs rapides, câbles et accessoires essentiels pour vos appareils.", image: 4, tag: "POWER" },
+  { kicker: "SMART ACCESSORIES", title: "Le détail qui", accent: "change tout.", desc: "Montres connectées et accessoires malins pour votre quotidien.", image: 6, tag: "SMART" },
+  { kicker: "PHOTO & CONNECTIVITÉ", title: "Créez. Connectez.", accent: "Explorez.", desc: "Découvrez les accessoires photo, vidéo et connectivité.", image: 7, tag: "TECH" },
+];
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<Category>("Tout voir");
-  const [search, setSearch] = useState("");\n  const [slideIndex, setSlideIndex] = useState(0);\n  useEffect(() => { const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % heroSlides.length), 4500); return () => window.clearInterval(timer); }, []);\n  const slide = heroSlides[slideIndex];
+  const [search, setSearch] = useState("");
+  const [slideIndex, setSlideIndex] = useState(0);
+  useEffect(() => { const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % heroSlides.length), 4500); return () => window.clearInterval(timer); }, []);
+  const slide = heroSlides[slideIndex];
   const visibleProducts = useMemo(() => products.filter(p => (activeCategory === "Tout voir" || p.category === activeCategory) && (p.name + " " + p.brand + " " + p.detail).toLowerCase().includes(search.toLowerCase())), [activeCategory, search]);
   const categoryCounts = categories.slice(1).map(c => ({ name: c, count: products.filter(p => p.category === c).length }));
   return <main>
